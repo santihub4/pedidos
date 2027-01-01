@@ -405,10 +405,13 @@ input, select, textarea { transition: border-color 0.15s, box-shadow 0.15s; }
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.5rem 0.75rem;
   padding: 0.7rem 0.8rem; background: var(--hundido); border-radius: var(--radio-chico);
 }
+/* Mismo alto que el campo del monto: el recuadro no cambia de tamaño al marcar la seña */
+.sena-check, .sena > input { height: 2.75rem; }
 .sena-check { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer; }
 .sena-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--primario); }
-.sena > input { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--linea); border-radius: var(--radio-chico); background: var(--superficie); min-width: 0; }
+.sena > input { width: 100%; padding: 0 0.7rem; border: 1px solid var(--linea); border-radius: var(--radio-chico); background: var(--superficie); min-width: 0; }
 .sena-falta { grid-column: 1 / -1; color: var(--tinta-suave); font-size: 0.9rem; }
+.sena > input { animation: aparecer 0.18s ease-out; }
 
 /* Ítems del pedido */
 .items { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
