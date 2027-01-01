@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Hoja } from '../../app/Hoja'
-import { plata } from '../../lib/format'
+import { iguales } from '../../app/useCierre'
+import { fechaLocal, plata } from '../../lib/format'
 import { useCompraMut, useGastoMut, type Compra, type CompraForm, type Gasto, type GastoForm } from './api'
-
-const hoy = () => new Date().toISOString().slice(0, 10)
 
 type Acciones = { guardando: boolean; ocupado: boolean; puedeBorrar: boolean; onBorrar: () => void; texto: string; error: string | null }
 
@@ -22,10 +21,11 @@ function Pie({ guardando, ocupado, puedeBorrar, onBorrar, texto, error }: Accion
 export function GastoSheet({ gasto, conceptos, categorias, onCerrar }: { gasto: Gasto | null; conceptos: string[]; categorias: string[]; onCerrar: () => void }) {
   const { guardar, borrar } = useGastoMut()
   const [error, setError] = useState<string | null>(null)
-  const [f, setF] = useState<GastoForm>(() => ({
+  const [inicial] = useState<GastoForm>(() => ({
     concepto: gasto?.concepto ?? '', categoria: gasto?.categoria ?? '', monto: Number(gasto?.monto ?? 0),
-    cantidad: Number(gasto?.cantidad ?? 1), unidad: gasto?.unidad ?? 'unidad', fecha: gasto?.fecha ?? hoy(), descripcion: gasto?.descripcion ?? '',
+    cantidad: Number(gasto?.cantidad ?? 1), unidad: gasto?.unidad ?? 'unidad', fecha: gasto?.fecha ?? fechaLocal(), descripcion: gasto?.descripcion ?? '',
   }))
+  const [f, setF] = useState(inicial)
   const set = <K extends keyof GastoForm>(k: K, v: GastoForm[K]) => setF((x) => ({ ...x, [k]: v }))
 
   async function enviar(cerrar: () => void) {
@@ -44,7 +44,7 @@ export function GastoSheet({ gasto, conceptos, categorias, onCerrar }: { gasto: 
   }
 
   return (
-    <Hoja titulo={gasto ? 'Editar gasto' : 'Nuevo gasto'} onCerrar={onCerrar} onSubmit={enviar}>
+    <Hoja titulo={gasto ? 'Editar gasto' : 'Nuevo gasto'} hayCambios={!iguales(f, inicial)} onCerrar={onCerrar} onSubmit={enviar}>
       {(cerrar) => (
         <>
           <label className="campo">
@@ -92,9 +92,10 @@ export function GastoSheet({ gasto, conceptos, categorias, onCerrar }: { gasto: 
 export function CompraSheet({ compra, marcas, onCerrar }: { compra: Compra | null; marcas: string[]; onCerrar: () => void }) {
   const { guardar, borrar } = useCompraMut()
   const [error, setError] = useState<string | null>(null)
-  const [f, setF] = useState<CompraForm>(() => ({
-    marca: compra?.marca ?? '', color: compra?.color ?? '', kg: Number(compra?.kg ?? 1), precio: Number(compra?.precio ?? 0), fecha: compra?.fecha ?? hoy(),
+  const [inicial] = useState<CompraForm>(() => ({
+    marca: compra?.marca ?? '', color: compra?.color ?? '', kg: Number(compra?.kg ?? 1), precio: Number(compra?.precio ?? 0), fecha: compra?.fecha ?? fechaLocal(),
   }))
+  const [f, setF] = useState(inicial)
   const set = <K extends keyof CompraForm>(k: K, v: CompraForm[K]) => setF((x) => ({ ...x, [k]: v }))
 
   async function enviar(cerrar: () => void) {
@@ -113,7 +114,7 @@ export function CompraSheet({ compra, marcas, onCerrar }: { compra: Compra | nul
   }
 
   return (
-    <Hoja titulo={compra ? 'Editar compra' : 'Nueva compra de filamento'} onCerrar={onCerrar} onSubmit={enviar}>
+    <Hoja titulo={compra ? 'Editar compra' : 'Nueva compra de filamento'} hayCambios={!iguales(f, inicial)} onCerrar={onCerrar} onSubmit={enviar}>
       {(cerrar) => (
         <>
           <div className="fila-2">

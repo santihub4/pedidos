@@ -14,7 +14,11 @@ import { CalculadoraPage } from './features/calculadora/CalculadoraPage'
 import { GastosPage } from './features/gastos/GastosPage'
 import { ResumenPage } from './features/resumen/ResumenPage'
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000 } } })
+const queryClient = new QueryClient({ defaultOptions: { 
+  queries: { staleTime: 30_000 },
+  // Sin conexión, guardar falla y avisa en vez de quedar esperando como si se hubiera guardado.
+  mutations: { networkMode: 'always' },
+} })
 
 // Solo en desarrollo: ?demo muestra la app con datos inventados, sin login.
 const DEMO = import.meta.env.DEV && new URLSearchParams(location.search).has('demo')

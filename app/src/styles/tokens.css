@@ -1,22 +1,39 @@
-/* Paleta: cama de impresión PEI, tinta, y estados como colores de filamento. */
+/* Paleta: cama de impresión, piezas impresas en filamento petróleo, y estados como colores de filamento. */
 :root {
-  --cama: #e9ece6;
-  --superficie: #f6f7f4;
-  --linea: #d3d8cf;
-  --tinta: #1f2427;
-  --tinta-suave: #5c656b;
-  --primario: #0e6b66;
+  --cama: #dde7e8;
+  --cama-luz: #f0f5f5;
+  --cuadricula: rgb(12 78 88 / 0.07);
+  --superficie: #fbfdfd;
+  --hundido: #eef3f4;
+  --linea: #cbd8da;
+  --tinta: #10272c;
+  --tinta-suave: #4c6369;
+  --primario: #006b73;
   --primario-tinta: #ffffff;
+  --vidrio: rgb(247 251 251 / 0.72);
+  --velo: rgb(8 32 37 / 0.42);
 
-  --pendiente: #c98a12;
-  --impreso: #4058d8;
-  --listo: #2e8452;
-  --entregado: #7a8288;
-  --cancelado: #b3261e;
+  --pendiente: #a65f00;
+  --impreso: #3a50d9;
+  --listo: #15794a;
+  --entregado: #5f7278;
+  --cancelado: #b8271f;
 
-  --radio: 10px;
-  --radio-chico: 6px;
+  /* Textura de pieza impresa: líneas de capa y un brillo de filamento seda. */
+  --capas: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 3px, rgb(0 0 0 / 0.1) 3px 4px);
+  --seda: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.24) 50%, transparent 65%);
+  /* Grano de la cama texturada */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .3 0 0 0 0 .34 0 0 0 .9 -.36'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grano-fuerza: 0.3;
+
+  --sombra: 0 1px 1px rgb(10 60 68 / 0.05), 0 6px 18px -8px rgb(10 60 68 / 0.2);
+  --sombra-pieza: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -2px 0 rgb(0 0 0 / 0.18), 0 5px 12px -5px color-mix(in srgb, var(--primario) 65%, transparent);
+  --sombra-hoja: 0 -2px 60px rgb(4 30 35 / 0.35);
+
+  --radio: 14px;
+  --radio-chico: 9px;
   --barra-alto: 64px;
+  --salida: cubic-bezier(0.2, 0.8, 0.25, 1);
 
   --fuente: 'Archivo', system-ui, sans-serif;
   color-scheme: light;
@@ -24,19 +41,28 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --cama: #171b1d;
-    --superficie: #20262a;
-    --linea: #333b40;
-    --tinta: #e8ece6;
-    --tinta-suave: #9aa3a8;
-    --primario: #4fb3ab;
-    --primario-tinta: #0b1f1d;
+    --cama: #0a1719;
+    --cama-luz: #14292d;
+    --cuadricula: rgb(130 215 222 / 0.05);
+    --superficie: #15262a;
+    --hundido: #0e1c1f;
+    --linea: #294045;
+    --tinta: #e6f1f1;
+    --tinta-suave: #95adb1;
+    --primario: #45c0c2;
+    --primario-tinta: #04201f;
+    --vidrio: rgb(16 32 36 / 0.7);
+    --velo: rgb(2 9 11 / 0.6);
 
-    --pendiente: #e3a63a;
-    --impreso: #8094f0;
-    --listo: #5cbf84;
-    --entregado: #8a9298;
-    --cancelado: #ef6a60;
+    --pendiente: #f0ac45;
+    --impreso: #8fa1ff;
+    --listo: #55cc8d;
+    --entregado: #8ba0a5;
+    --cancelado: #ff7a6e;
+
+    --grano-fuerza: 0.5;
+    --sombra: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 22px -10px rgb(0 0 0 / 0.6);
+    --sombra-hoja: 0 -2px 60px rgb(0 0 0 / 0.6);
     color-scheme: dark;
   }
 }

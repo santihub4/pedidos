@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Hoja } from '../../app/Hoja'
+import { iguales } from '../../app/useCierre'
 import { plata } from '../../lib/format'
 import { desglose } from '../../lib/pricing'
 import { useCostos } from '../costos/api'
@@ -14,7 +15,7 @@ export function ProductoSheet({ producto, categorias, onCerrar }: Props) {
   const guardar = useGuardarProducto()
   const borrar = useBorrarProducto()
   const [error, setError] = useState<string | null>(null)
-  const [form, setForm] = useState<ProductoForm>(() => ({
+  const [inicial] = useState<ProductoForm>(() => ({
     nombre: producto?.nombre ?? '',
     categoria_id: producto?.categoria_id ?? null,
     precio_base: Number(producto?.precio_base ?? 0),
@@ -22,6 +23,7 @@ export function ProductoSheet({ producto, categorias, onCerrar }: Props) {
     tiempo_horas: producto?.tiempo_horas ?? null,
     descripcion: producto?.descripcion ?? '',
   }))
+  const [form, setForm] = useState(inicial)
   const set = <K extends keyof ProductoForm>(k: K, v: ProductoForm[K]) => setForm((f) => ({ ...f, [k]: v }))
 
   const tieneDatos = Boolean(form.gramos || form.tiempo_horas)
@@ -55,7 +57,7 @@ export function ProductoSheet({ producto, categorias, onCerrar }: Props) {
   const ocupado = guardar.isPending || borrar.isPending
 
   return (
-    <Hoja titulo={producto ? 'Editar producto' : 'Nuevo producto'} onCerrar={onCerrar} onSubmit={enviar}>
+    <Hoja titulo={producto ? 'Editar producto' : 'Nuevo producto'} hayCambios={!iguales(form, inicial)} onCerrar={onCerrar} onSubmit={enviar}>
       {(cerrar) => {
         return (
           <>

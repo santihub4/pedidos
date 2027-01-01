@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../../lib/supabase'
+import { fechaLocal } from '../../lib/format'
 import type { Tables } from '../../lib/database.types'
 
 export type Gasto = Tables<'gastos'>
@@ -45,7 +46,7 @@ export const useGastoMut = () => useTabla<GastoForm>('gastos')
 export const useCompraMut = () => useTabla<CompraForm>('filamentos')
 
 export const mesDe = (fecha: string | null) => (fecha ?? '').slice(0, 7)
-export const mesActual = () => new Date().toISOString().slice(0, 7)
+export const mesActual = () => fechaLocal().slice(0, 7)
 
 const nombreMes = new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric' })
 export function etiquetaMes(ym: string) {

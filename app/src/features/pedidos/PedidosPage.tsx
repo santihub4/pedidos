@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { plata, fecha } from '../../lib/format'
 import { etiquetaMes } from '../gastos/api'
@@ -130,7 +130,7 @@ export function PedidosPage() {
             const al = alerta(p)
             const hp = p.estado === 'Pendiente' ? horasPedido(p) : null
             return (
-              <li key={p.id} className="pedido">
+              <li key={p.id} className="pedido" style={{ '--filamento': colorEstado[p.estado as Estado] } as CSSProperties}>
                 <Capas
                   estado={p.estado}
                   ocupado={cambiar.isPending}
@@ -142,6 +142,11 @@ export function PedidosPage() {
                     <span className="pedido-detalle">{resumenItems(p)} · {fecha(p.fecha)}</span>
                     {p.sena_pagada && ACTIVOS.includes(p.estado) && (
                       <span className="pedido-detalle num">Seña {plata(Number(p.sena_monto ?? 0))} · falta {plata(saldo(p))}</span>
+                    )}
+                    {cambiar.isError && cambiar.variables.id === p.id && (
+                      <span className="error" role="alert" style={{ display: 'block', fontSize: '0.9rem' }}>
+                        No se pudo pasar a {cambiar.variables.estado}. Revisá la conexión y probá de nuevo.
+                      </span>
                     )}
                     {al && (
                       <span className={'pedido-tiempo num' + (al.tarde ? ' tarde' : '')}>

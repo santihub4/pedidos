@@ -1,5 +1,7 @@
 // Cálculo de costos de impresión. Misma fórmula que la app vieja.
 
+import { fechaLocal } from './format'
+
 export type CalcConfig = {
   filamento: number // $ por kg (si no hay compras cargadas)
   kwh: number // $ por kWh
@@ -30,7 +32,7 @@ type Compra = { kg: number; precio: number; fecha: string | null }
 /** Desde qué fecha (YYYY-MM-DD) se promedian las compras: los últimos 3 meses. */
 export function inicioPromedio(hoy = new Date()) {
   const d = new Date(hoy.getFullYear(), hoy.getMonth() - 3, hoy.getDate())
-  return d.toISOString().slice(0, 10)
+  return fechaLocal(d)
 }
 
 /**
