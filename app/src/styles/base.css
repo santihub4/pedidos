@@ -26,6 +26,26 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--primario); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
 
+/* Barra de desplazamiento propia: una tira impresa que flota sin tocar las esquinas redondeadas.
+   Solo con mouse; en el celular queda la del sistema, que aparece al deslizar y no ocupa lugar. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    min-height: 48px; border: 4px solid transparent; border-radius: 999px;
+    background: var(--capas), color-mix(in srgb, var(--primario) 60%, var(--superficie)); background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { border-width: 3px; background: var(--capas), var(--primario); background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:active { border-width: 2px; background: var(--capas), var(--primario); background-clip: padding-box; }
+  .hoja::-webkit-scrollbar-track { margin: 14px 0; }
+  /* Firefox no permite darle forma, solo color y grosor */
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--primario) 60%, var(--superficie)) transparent; }
+    .chips { scrollbar-width: none; }
+  }
+}
+
 /* Títulos: Archivo expandido */
 .titulo {
   font-stretch: 125%;
@@ -385,10 +405,13 @@ input, select, textarea { transition: border-color 0.15s, box-shadow 0.15s; }
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.5rem 0.75rem;
   padding: 0.7rem 0.8rem; background: var(--hundido); border-radius: var(--radio-chico);
 }
+/* Mismo alto que el campo del monto: el recuadro no cambia de tamaño al marcar la seña */
+.sena-check, .sena > input { height: 2.75rem; }
 .sena-check { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer; }
 .sena-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--primario); }
-.sena > input { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--linea); border-radius: var(--radio-chico); background: var(--superficie); min-width: 0; }
+.sena > input { width: 100%; padding: 0 0.7rem; border: 1px solid var(--linea); border-radius: var(--radio-chico); background: var(--superficie); min-width: 0; }
 .sena-falta { grid-column: 1 / -1; color: var(--tinta-suave); font-size: 0.9rem; }
+.sena > input { animation: aparecer 0.18s ease-out; }
 
 /* Ítems del pedido */
 .items { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
