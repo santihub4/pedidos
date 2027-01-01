@@ -49,12 +49,3 @@ export function alerta(p: Pedido, ahora = new Date()): Alerta | null {
   }
   return null
 }
-
-/** Horas de impresión que lleva un pedido (solo de los productos con horas cargadas). */
-export function horasPedido(p: Pedido) {
-  const items = p.pedido_items ?? []
-  return {
-    horas: items.reduce((s, i) => s + (i.horas != null ? Number(i.horas) * i.cantidad : 0), 0),
-    completo: items.length > 0 && items.every((i) => i.horas != null),
-  }
-}

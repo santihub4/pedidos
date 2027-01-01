@@ -5,7 +5,7 @@ import { etiquetaMes } from '../gastos/api'
 import { usePedidos, useCambiarEstado, resumenItems, saldo, type Pedido } from './api'
 import { Capas } from './Capas'
 import { PedidoSheet } from './PedidoSheet'
-import { alerta, duracion, horasPedido, tomado } from './tiempos'
+import { alerta, tomado } from './tiempos'
 import { ESTADOS, colorEstado, siguiente, type Estado } from './estados'
 
 const ACTIVOS = ['Pendiente', 'Impreso', 'Listo para retirar']
@@ -50,11 +50,7 @@ export function PedidosPage() {
     return lista
   }, [pedidos, texto, filtro, mes])
 
-  const cola = useMemo(() => {
-    const pend = (pedidos ?? []).filter((p) => p.estado === 'Pendiente')
-    const h = pend.map(horasPedido)
-    return { pedidos: pend.length, horas: h.reduce((s, x) => s + x.horas, 0), sinHoras: h.filter((x) => !x.completo).length }
-  }, [pedidos])
+  const porImprimir = (pedidos ?? []).filter((p) => p.estado === 'Pendiente').length
   const totalVisibles = visibles.reduce((s, p) => s + (p.precio_final ?? 0), 0)
 
   const activos = (pedidos ?? []).filter((p) => ACTIVOS.includes(p.estado))
@@ -71,7 +67,7 @@ export function PedidosPage() {
         <span><b>{activos.length}</b>en curso</span>
         <span><b>{plata(porCobrar)}</b>por cobrar</span>
         <button type="button" className="resumen-boton" onClick={() => setFiltro('Pendiente')}>
-          <b>{duracion(cola.horas)}</b>por imprimir
+          <b>{porImprimir}</b>por imprimir
         </button>
       </div>
 
@@ -102,10 +98,9 @@ export function PedidosPage() {
         ))}
       </div>
 
-      {filtro === 'Pendiente' && !mes && !texto && cola.pedidos > 0 && (
+      {filtro === 'Pendiente' && !mes && !texto && porImprimir > 0 && (
         <p className="ayuda num total-filtro">
-          Cola de impresión: {cola.pedidos} {cola.pedidos === 1 ? 'pedido' : 'pedidos'} · {duracion(cola.horas)} de impresión
-          {cola.sinHoras > 0 && ` (${cola.sinHoras} sin horas cargadas)`}. El más viejo primero.
+          Cola de impresión: {porImprimir} {porImprimir === 1 ? 'pedido' : 'pedidos'}. El más viejo primero.
         </p>
       )}
 
@@ -128,7 +123,6 @@ export function PedidosPage() {
           {visibles.map((p) => {
             const prox = siguiente(p.estado)
             const al = alerta(p)
-            const hp = p.estado === 'Pendiente' ? horasPedido(p) : null
             return (
               <li key={p.id} className="pedido" style={{ '--filamento': colorEstado[p.estado as Estado] } as CSSProperties}>
                 <Capas
@@ -149,10 +143,7 @@ export function PedidosPage() {
                       </span>
                     )}
                     {al && (
-                      <span className={'pedido-tiempo num' + (al.tarde ? ' tarde' : '')}>
-                        {al.texto}
-                        {hp && hp.horas > 0 && ` · ${duracion(hp.horas)} de impresión${hp.completo ? '' : ' o más'}`}
-                      </span>
+                      <span className={'pedido-tiempo num' + (al.tarde ? ' tarde' : '')}>{al.texto}</span>
                     )}
                   </span>
                   <span>
