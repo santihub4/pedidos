@@ -11,7 +11,15 @@ export function useCierre(dialogo: RefObject<HTMLDialogElement | null>, hayCambi
   const empezoAfuera = useRef(false)
 
   /** Cierra sin preguntar: después de guardar o borrar. */
-  const cerrar = () => dialogo.current?.close()
+  const cerrar = () => {
+    const d = dialogo.current
+    if (!d?.open || d.hasAttribute('inert')) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return d.close()
+    // Baja antes de cerrarse; inert evita que un segundo toque guarde dos veces.
+    d.setAttribute('inert', '')
+    d.classList.add('cerrando')
+    setTimeout(() => d.close(), 160)
+  }
   /** Cierra a pedido del usuario. */
   const pedirCierre = () => {
     if (!hayCambios || confirm('Hay cambios sin guardar. ¿Salir igual?')) cerrar()

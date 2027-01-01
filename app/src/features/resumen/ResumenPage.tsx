@@ -200,6 +200,12 @@ function Barras({ serie, elegido, onElegir }: { serie: Mes[]; elegido: string; o
       </div>
       <svg viewBox="0 0 100 50" preserveAspectRatio="none" className="barras-svg" role="img"
         aria-label="Cobrado por mes en los últimos 12 meses">
+        <defs>
+          <pattern id="impreso" width="100" height="1.25" patternUnits="userSpaceOnUse">
+            <rect width="100" height="1.25" className="patron-base" />
+            <rect width="100" height="0.3" className="patron-capa" />
+          </pattern>
+        </defs>
         <line x1="0" x2="100" y1="50" y2="50" className="barras-base" />
         {serie.map((s, i) => {
           const h = (s.ingresos / max) * 46

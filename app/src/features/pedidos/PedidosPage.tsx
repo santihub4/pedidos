@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { plata, fecha } from '../../lib/format'
 import { etiquetaMes } from '../gastos/api'
@@ -130,7 +130,7 @@ export function PedidosPage() {
             const al = alerta(p)
             const hp = p.estado === 'Pendiente' ? horasPedido(p) : null
             return (
-              <li key={p.id} className="pedido">
+              <li key={p.id} className="pedido" style={{ '--filamento': colorEstado[p.estado as Estado] } as CSSProperties}>
                 <Capas
                   estado={p.estado}
                   ocupado={cambiar.isPending}
