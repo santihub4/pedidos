@@ -143,6 +143,11 @@ export function PedidosPage() {
                     {p.sena_pagada && ACTIVOS.includes(p.estado) && (
                       <span className="pedido-detalle num">Seña {plata(Number(p.sena_monto ?? 0))} · falta {plata(saldo(p))}</span>
                     )}
+                    {cambiar.isError && cambiar.variables.id === p.id && (
+                      <span className="error" role="alert" style={{ display: 'block', fontSize: '0.9rem' }}>
+                        No se pudo pasar a {cambiar.variables.estado}. Revisá la conexión y probá de nuevo.
+                      </span>
+                    )}
                     {al && (
                       <span className={'pedido-tiempo num' + (al.tarde ? ' tarde' : '')}>
                         {al.texto}

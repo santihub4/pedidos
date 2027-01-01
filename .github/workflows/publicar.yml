@@ -31,7 +31,6 @@ jobs:
         working-directory: app
       - run: npm run build
         working-directory: app
-      - run: mkdir -p app/dist/vieja && cp index.html app/dist/vieja/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

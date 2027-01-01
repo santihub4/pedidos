@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { plata } from '../../lib/format'
+import { iguales, useCierre } from '../../app/useCierre'
+import { fechaLocal, plata } from '../../lib/format'
 import {
   useBorrarPedido, useGuardarPedido, useProductosParaPedido,
   type ItemForm, type Pedido, type PedidoForm,
@@ -8,17 +9,16 @@ import { ESTADOS } from './estados'
 
 type Props = { pedido: Pedido | null; clientes: string[]; onCerrar: () => void }
 
-const hoy = () => new Date().toISOString().slice(0, 10)
 const itemVacio = (): ItemForm => ({ producto_id: null, descripcion: '', cantidad: 1, precio_unitario: 0, gramos: null, horas: null })
 const numONull = (v: string) => (v === '' ? null : Number(v))
 
 function formInicial(p: Pedido | null): PedidoForm {
   if (!p) {
-    return { cliente: '', fecha: hoy(), estado: 'Pendiente', descripcion: '', precio_final: 0, sena_pagada: true, sena_monto: 0, items: [itemVacio()] }
+    return { cliente: '', fecha: fechaLocal(), estado: 'Pendiente', descripcion: '', precio_final: 0, sena_pagada: false, sena_monto: 0, items: [itemVacio()] }
   }
   return {
     cliente: p.cliente,
-    fecha: p.fecha ?? hoy(),
+    fecha: p.fecha ?? fechaLocal(),
     estado: p.estado,
     descripcion: p.descripcion ?? '',
     precio_final: Number(p.precio_final ?? 0),
@@ -40,7 +40,9 @@ export function PedidoSheet({ pedido, clientes, onCerrar }: Props) {
   const { data: productos = [] } = useProductosParaPedido()
   const guardar = useGuardarPedido()
   const borrar = useBorrarPedido()
-  const [form, setForm] = useState<PedidoForm>(() => formInicial(pedido))
+  const [inicial] = useState<PedidoForm>(() => formInicial(pedido))
+  const [form, setForm] = useState(inicial)
+  const { cerrar, pedirCierre, eventos } = useCierre(dialogo, !iguales(form, inicial))
   // Mientras no toques el total, sigue a la suma de los productos.
   const [totalManual, setTotalManual] = useState(() => {
     if (!pedido) return false
@@ -107,18 +109,14 @@ export function PedidoSheet({ pedido, clientes, onCerrar }: Props) {
     }
   }
 
-  function cerrar() {
-    dialogo.current?.close()
-  }
-
   const ocupado = guardar.isPending || borrar.isPending
 
   return (
-    <dialog ref={dialogo} className="hoja" onClose={onCerrar} onClick={(e) => e.target === dialogo.current && cerrar()}>
+    <dialog ref={dialogo} className="hoja" onClose={onCerrar} {...eventos}>
       <form className="hoja-cuerpo" onSubmit={enviar}>
         <header className="hoja-cabecera">
           <h2>{pedido ? 'Editar pedido' : 'Nuevo pedido'}</h2>
-          <button type="button" className="btn-icono" onClick={cerrar} aria-label="Cerrar">✕</button>
+          <button type="button" className="btn-icono" onClick={pedirCierre} aria-label="Cerrar">✕</button>
         </header>
 
         <label className="campo">

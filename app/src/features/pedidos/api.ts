@@ -46,7 +46,8 @@ export function useCambiarEstado() {
       return { antes }
     },
     onError: (_e, _v, ctx) => qc.setQueryData(['pedidos'], ctx?.antes),
-    onSettled: () => qc.invalidateQueries({ queryKey: ['pedidos'] }),
+    // Sin esperar la recarga: si no hay conexión, sus reintentos demorarían el aviso de error.
+    onSettled: () => { void qc.invalidateQueries({ queryKey: ['pedidos'] }) },
   })
 }
 

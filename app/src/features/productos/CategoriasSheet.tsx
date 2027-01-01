@@ -46,8 +46,10 @@ export function CategoriasSheet({ categorias, cuenta, onCerrar }: Props) {
     }
   }
 
+  const renombrada = editando !== null && categorias.find((c) => c.id === editando.id)?.nombre !== editando.nombre
+
   return (
-    <Hoja titulo="Categorías" onCerrar={onCerrar} onSubmit={() => (editando ? renombrar() : crear())}>
+    <Hoja titulo="Categorías" hayCambios={Boolean(nueva.trim()) || renombrada} onCerrar={onCerrar} onSubmit={() => (editando ? renombrar() : crear())}>
       {() => (
         <>
           <div className="nueva-cat">
